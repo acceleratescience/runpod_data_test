@@ -2,7 +2,7 @@
 set -e
 
 apt-get update -y
-apt-get install -y --no-install-recommends git python3-pip ca-certificates jq
+apt-get install -y --no-install-recommends bash git python3-pip ca-certificates jq
 rm -rf /var/lib/apt/lists/*
 
 if [ -d /workspace/workshop/.git ]; then
@@ -17,5 +17,6 @@ cd /workspace/workshop
 rm -rf .github docs overrides .devcontainer .dockerignore .pre-commit-config.yaml mkdocs.yml
 echo "Removed extra files."
 
-pip install uv
+pip install --upgrade pip --break-system-packages
+pip install uv --break-system-packages
 uv sync
